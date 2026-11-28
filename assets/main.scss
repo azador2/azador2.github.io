@@ -1,0 +1,16 @@
+---
+---
+
+// Essay-friendly overrides for the minima theme: a narrower column and a serif body face.
+$base-font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+$base-font-size: 19px;
+$base-line-height: 1.6;
+$content-width: 720px;
+
+@import "minima";
+
+.post-content { hyphens: auto; }
+.post-content img { display: block; margin: 1.5em auto; }
+.site-title, .site-nav, .post-meta { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.footnotes { font-size: 0.85em; margin-top: 3em; border-top: 1px solid #ddd; padding-top: 1em; }
+blockquote { font-size: 1em; font-style: italic; }

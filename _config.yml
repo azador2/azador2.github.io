@@ -1,0 +1,15 @@
+title: Tony Zador
+description: Essays
+theme: minima
+markdown: kramdown
+kramdown:
+  input: GFM
+  footnote_backlink: "&#8617;"
+permalink: /:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+header_pages:
+  - about.md
+exclude:
+  - README.md
