@@ -61,3 +61,8 @@ body {
 
 /* Subtitle under each title on the home/list pages in italics (Tony, 28 Nov 2026) */
 .post-entry .entry-content, .post-entry .entry-content p { font-style: italic; }
+
+/* "Published elsewhere" section under the posts on the home page */
+.published-elsewhere { margin-top: 3rem; }
+.published-elsewhere .pe-heading { font-size: 1.4rem; margin: 0 0 1rem; color: var(--secondary); font-weight: 600; }
+.pe-entry .entry-header h2 { font-size: 1.25rem; }

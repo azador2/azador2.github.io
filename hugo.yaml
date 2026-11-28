@@ -40,10 +40,6 @@ menu:
       name: Posts
       url: /
       weight: 10
-    - identifier: published
-      name: Published elsewhere
-      url: /published/
-      weight: 15
     - identifier: podcasts
       name: Podcasts
       url: /podcasts/

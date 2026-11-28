@@ -116,6 +116,22 @@
 </footer>
 {{- end }}
 
+
+{{- if and .IsHome (eq $paginator.PageNumber 1) }}
+{{- with site.GetPage "/published" }}
+<section class="published-elsewhere">
+  <h2 class="pe-heading">Published elsewhere</h2>
+  {{- range .Pages.ByDate.Reverse }}
+  <article class="post-entry pe-entry">
+    <header class="entry-header"><h2 class="entry-hint-parent">{{ .Title }}</h2></header>
+    {{- with .Description }}<div class="entry-content"><p>{{ . }}</p></div>{{ end }}
+    <footer class="entry-footer">{{ .Params.outlet }} · {{ .Date | time.Format ":date_long" }}{{ with .Params.author }} · {{ . }}{{ end }}</footer>
+    <a class="entry-link" aria-label="{{ .Title }}" href="{{ .Permalink }}"></a>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+{{- end }}
 {{- end }}{{/* end profileMode */}}
 
 {{- end }}{{- /* end main */ -}}
