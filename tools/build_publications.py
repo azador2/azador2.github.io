@@ -243,32 +243,34 @@ def main():
         for line in sync_pdfs(sources):
             print(line)
 
-    groups = defaultdict(lambda: defaultdict(list))
+    # Tony, 28 Nov 2026: one merged list by year (no separate "Reviews, Chapters &
+    # Commentary" section); Transmitter pieces are left out here because they live
+    # under "Published elsewhere".
+    groups = defaultdict(list)
     unsorted = []
     for x in entries:
         kw = x.get('keywords', '')
-        sec = next((k for k, _ in SECTIONS if k in kw), None)
-        if sec is None:
+        if not any(k in kw for k, _ in SECTIONS):
             unsorted.append(x['key'])  # same as the CV: no keyword, not printed
             continue
-        groups[sec][x.get('year', '')].append(x)
+        venue = ' '.join(x.get(f, '') for f in ('journal', 'journaltitle', 'booktitle', 'publisher', 'howpublished', 'url'))
+        if 'transmitter' in venue.lower():
+            continue
+        groups[x.get('year', '')].append(x)
 
     def sortkey(x):
         return (delatex(x['author'].split(' and ')[0]).lower(), delatex(x['title']).lower())
 
     n_total = n_pdf = 0
-    body = ['<p class="pub-sections">' + ' &middot; '.join(
-        f'<a href="#{sec}">{label}</a>' for sec, label in SECTIONS) + '</p>']
-    for sec, label in SECTIONS:
-        body.append(f'<h2 id="{sec}">{label}</h2>')
-        for year in sorted(groups[sec], reverse=True):
-            body.append(f'<h3 class="pub-year">{html.escape(year)}</h3>\n<ul class="pubs">')
-            for x in sorted(groups[sec][year], key=sortkey):
-                pdf = f'{x["key"]}.pdf' if os.path.exists(os.path.join(PUBS_DIR, f'{x["key"]}.pdf')) else None
-                n_total += 1
-                n_pdf += bool(pdf)
-                body.append(entry_html(x, pdf))
-            body.append('</ul>')
+    body = []
+    for year in sorted(groups, reverse=True):
+        body.append(f'<h3 class="pub-year">{html.escape(year)}</h3>\n<ul class="pubs">')
+        for x in sorted(groups[year], key=sortkey):
+            pdf = f'{x["key"]}.pdf' if os.path.exists(os.path.join(PUBS_DIR, f'{x["key"]}.pdf')) else None
+            n_total += 1
+            n_pdf += bool(pdf)
+            body.append(entry_html(x, pdf))
+        body.append('</ul>')
 
     front = ('---\ntitle: "Publications"\nurl: "/publications/"\nShowReadingTime: false\n'
              'ShowToc: false\nShowPostNavLinks: false\nhideMeta: true\ncomments: false\n---\n\n'
