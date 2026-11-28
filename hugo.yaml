@@ -20,6 +20,15 @@ params:
   TocOpen: false
   hideFooter: false
   disableSpecial1stPost: true   # every post card looks the same, as on Lil'Log
+  # Site icon: the Brainbow brain. Files in static/, rebuilt by icon-source/make_icons.py
+  assets:
+    favicon: /favicon.ico
+    favicon16x16: /favicon-16x16.png
+    favicon32x32: /favicon-32x32.png
+    apple_touch_icon: /apple-touch-icon.png
+  label:
+    icon: /android-chrome-192x192.png   # small brain next to "Tony Zador" in the header
+    iconHeight: 28
 
 menu:
   main:
