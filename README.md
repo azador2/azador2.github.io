@@ -60,6 +60,12 @@ Source for the essay site at https://azador2.github.io. It is built with [Hugo](
 
   (1200x630 PNG or JPG works best). Alternatively, `cover:` with `image: "images/file.png"` sets the card and also shows the image at the top of the post.
 
+### Comments
+
+Every post has a comment box at the bottom, run by [giscus](https://giscus.app). Readers sign in with a GitHub account to comment or react. Each post's comments are stored as one thread in this repo's **Discussions** tab (https://github.com/azador2/azador2.github.io/discussions), category **Announcements**, titled with the post's path; giscus opens the thread when the first comment arrives. The About, Archive and Search pages have no comment box.
+
+To moderate, open the post's thread in Discussions while signed in as azador2. On a comment's **...** menu: **Delete** removes it, **Edit** changes it, **Hide** collapses it (as spam, off-topic and so on). To close a post's comments, use **Lock conversation** on the thread; to block someone, go to their profile and choose **Block or report**. To turn comments off on one post, add `comments: false` to its front matter; to turn them off everywhere, set `comments: false` in `hugo.yaml`.
+
 To preview before pushing, install Hugo (`brew install hugo`) and run `hugo server` in this folder, then open http://localhost:1313.
 
 ## Other files
@@ -69,6 +75,7 @@ To preview before pushing, install Hugo (`brew install hugo`) and run `hugo serv
 - `content/archives.md`, `content/search.md`: the Archive and Search pages.
 - `layouts/_partials/post_meta.html`: the "Date | Estimated Reading Time | Author" line, styled after Lil'Log.
 - `layouts/_partials/preview.html`: the preview-text rule (the `summary:` teaser, else the opening sentence). `layouts/list.html`, `layouts/_partials/head.html` and `layouts/_partials/templates/{opengraph,twitter_cards,schema_json}.html` are copies of PaperMod's files changed only to use it.
+- `layouts/_partials/comments.html`: the giscus comment box (posts only; its light/dark theme follows the site toggle).
 - `layouts/_partials/toc.html`: the automatic table-of-contents rule; it hands off to `toc_papermod.html`, an unchanged copy of PaperMod's own table of contents.
 - `themes/PaperMod/`: the theme, a git submodule. After a fresh clone, run `git submodule update --init`.
 - `.github/workflows/hugo.yml`: the build and deploy workflow.

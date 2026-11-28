@@ -17,6 +17,7 @@ params:
   ShowPostNavLinks: true
   ShowBreadCrumbs: false
   ShowCodeCopyButtons: true
+  comments: true            # giscus comment box under each post; layouts/_partials/comments.html
   ShowToc: true             # ToC shown automatically on long posts; rule in layouts/_partials/toc.html
   TocOpen: false
   hideFooter: false

@@ -1,0 +1,38 @@
+{{- /* Reader comments via giscus: stored as GitHub Discussions on azador2/azador2.github.io
+     (category "Announcements", one thread per post, matched by page path). Posts only. */ -}}
+{{- if eq .Section "posts" }}
+<div class="giscus-comments" style="margin-top: 40px;"></div>
+<script>
+(function () {
+  const giscusTheme = () =>
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+  const s = document.createElement("script");
+  s.src = "https://giscus.app/client.js";
+  s.setAttribute("data-repo", "azador2/azador2.github.io");
+  s.setAttribute("data-repo-id", "R_kgDOV_hF_Q");
+  s.setAttribute("data-category", "Announcements");
+  s.setAttribute("data-category-id", "DIC_kwDOV_hF_c4DMMNU");
+  s.setAttribute("data-mapping", "pathname");
+  s.setAttribute("data-strict", "0");
+  s.setAttribute("data-reactions-enabled", "1");
+  s.setAttribute("data-emit-metadata", "0");
+  s.setAttribute("data-input-position", "bottom");
+  s.setAttribute("data-theme", giscusTheme());
+  s.setAttribute("data-lang", "en");
+  s.setAttribute("data-loading", "lazy");
+  s.crossOrigin = "anonymous";
+  s.async = true;
+  document.querySelector(".giscus-comments").appendChild(s);
+
+  // Follow the site's light/dark toggle: PaperMod flips <html data-theme>.
+  new MutationObserver(() => {
+    const frame = document.querySelector("iframe.giscus-frame");
+    if (frame) {
+      frame.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: giscusTheme() } } }, "https://giscus.app");
+    }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+{{- end }}
