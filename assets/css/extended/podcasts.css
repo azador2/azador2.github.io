@@ -1,0 +1,42 @@
+/* Podcasts page (/podcasts/, layouts/podcasts.html): cards in the same colours, radius and
+   fonts as the post cards on the home page, so they follow light/dark mode. */
+.podcast-entry {
+  position: relative;
+  margin-bottom: var(--gap);
+  padding: var(--gap);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.podcast-show {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+  margin-bottom: 4px;
+}
+.podcast-title {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+.podcast-title a { box-shadow: none; }
+.podcast-title a:hover { text-decoration: underline; }
+.podcast-meta,
+.podcast-links {
+  font-size: 14px;
+  color: var(--secondary);
+  line-height: 1.5;
+}
+.podcast-links a { text-decoration: underline; }
+.podcast-description {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--content);
+  margin: 8px 0 4px;
+}
+@media screen and (max-width: 600px) {
+  .podcast-title { font-size: 19px; }
+}

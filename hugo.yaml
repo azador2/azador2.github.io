@@ -44,6 +44,10 @@ menu:
       name: Published elsewhere
       url: /published/
       weight: 15
+    - identifier: podcasts
+      name: Podcasts
+      url: /podcasts/
+      weight: 18
     - identifier: archives
       name: Archive
       url: /archives/

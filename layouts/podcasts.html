@@ -1,0 +1,30 @@
+{{- define "main" }}
+{{/* Podcasts page: one card per appearance from data/podcasts.yaml, newest first. */}}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">{{ . | markdownify }}</div>
+  {{- end }}
+</header>
+
+{{- range sort hugo.Data.podcasts "date" "desc" }}
+{{- $date := time .date }}
+<article class="podcast-entry">
+  <div class="podcast-show">{{ .show }}</div>
+  <h2 class="podcast-title"><a href="{{ .url }}" rel="noopener">{{ .title }}</a></h2>
+  <div class="podcast-meta">
+    <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "January 2, 2006" }}</time>
+    {{- with .host }}&nbsp;·&nbsp;Host: {{ . }}{{ end }}
+    {{- with .with }}&nbsp;·&nbsp;With {{ . }}{{ end }}
+  </div>
+  {{- with .description }}
+  <p class="podcast-description">{{ . }}</p>
+  {{- end }}
+  {{- with .also }}
+  <div class="podcast-links">Also on:
+    {{- range $i, $l := . }}{{ if $i }},{{ end }} <a href="{{ $l.url }}" rel="noopener">{{ $l.name }}</a>{{ end }}
+  </div>
+  {{- end }}
+</article>
+{{- end }}
+{{- end }}{{/* end main */}}

@@ -1,0 +1,95 @@
+# Podcast and interview appearances, shown on /podcasts/ (layouts/podcasts.html sorts newest first).
+# Fields: show, title, date (YYYY-MM-DD), host, with (other guests, optional), url (the show's
+# own page where it has one), also (extra links, optional), description (only the show's own
+# words, optional). Sources: zadorlab.cshl.edu/media/ plus a web, YouTube and email search, 28 Nov 2026.
+- show: CSHL Leading Strand
+  title: "Interview with: Tony Zador"
+  date: 2026-05-30
+  host: Aparna Anantharaman (Nature)
+  url: https://www.youtube.com/watch?v=VcUjb3fjQbY
+  description: Recorded at the Cold Spring Harbor Laboratory 90th Symposium on Quantitative Biology, AI in Biology.
+- show: Choose to Be Curious
+  title: "In Praise of (Curiosity-Driven) Research, with Anthony Zador"
+  date: 2025-06-12
+  host: Lynn Borton
+  url: https://lynnborton.com/2025/06/12/in-praise-of-curiosity-driven-research-with-anthony-zador/
+  also:
+    - {name: KPFA, url: "https://kpfa.org/episode/choose-to-be-curious-june-12-2025/"}
+  description: With science under attack, researcher Anthony Zador joins me to make the case for its value, especially of curiosity-driven, basic science.
+- show: At the Lab (Cold Spring Harbor Laboratory)
+  title: AI evolves
+  date: 2025-05-20
+  host: Sam Diamond
+  with: Alexei Koulakov
+  url: https://www.cshl.edu/podcasts/at-the-lab-ai-evolves/
+  description: Today's AI can talk the talk, but it literally can't walk the walk.
+- show: Brain Inspired
+  title: "BI 198 Tony Zador: Neuroscience Principles to Improve AI"
+  date: 2024-11-11
+  host: Paul Middlebrooks
+  url: https://braininspired.co/podcast/198/
+  also:
+    - {name: The Transmitter, url: "https://www.thetransmitter.org/brain-inspired/anthony-zador-outlines-how-he-thinks-neuroscience-can-help-improve-ai/"}
+    - {name: YouTube, url: "https://www.youtube.com/watch?v=9C0qkxu0UyE"}
+  description: Zador describes the "virtuous circle" of neuroscience and AI that drives progress in both fields.
+- show: Giant's Shoulder
+  title: "#12 Dr Tony Zador NeuroAI Expert: How to Model the Human Brain and Build Brain Based AI"
+  date: 2024-10-11
+  host: Evan McGloughlin
+  url: https://www.youtube.com/watch?v=m7cN8k3bptY
+  also:
+    - {name: Audio, url: "https://www.podcast.de/episode/687943962/12-dr-tony-zador-neuroai-expert-how-to-model-the-human-brain-and-build-brain-based-ai"}
+- show: The House Call with Dr. Brian McHugh
+  title: "Episode 11: Anthony Zador, MD, PhD"
+  date: 2024-10-02
+  host: Brian McHugh
+  url: https://www.mchughneurosurgery.com/the-house-call-podcast/anthony-zador-md-phd-house-call-with-dr-mchugh-episode-11/
+  also:
+    - {name: YouTube, url: "https://www.youtube.com/watch?v=M76VLfA3GTY"}
+- show: The Embodied AI Podcast
+  title: "#7 Tony Zador: The Embodied Turing Test, Genomic Bottlenecks, Molecular Connectomics"
+  date: 2023-01-15
+  host: Akseli Ilmanen
+  url: https://creators.spotify.com/pod/show/the-embodied-ai-podcast/episodes/7-Tony-Zador-The-Embodied-Turing-Test--Genomic-Bottlenecks--Molecular-Connectomics-e1qrn9a
+  also:
+    - {name: Apple Podcasts, url: "https://podcasts.apple.com/us/podcast/7-tony-zador-the-embodied-turing-test-genomic/id1609977196?i=1000586441833"}
+    - {name: YouTube, url: "https://www.youtube.com/watch?v=VWsvZuwYzus"}
+- show: Brave New World
+  title: "Episode 35: Anthony Zador on How our Brains Work"
+  date: 2022-03-31
+  host: Vasant Dhar
+  url: https://bravenewpodcast.com/episodes/2022/03/31/episode-35-anthony-zador-on-how-our-brains-work/
+  also:
+    - {name: YouTube, url: "https://www.youtube.com/watch?v=S1MgfVt0jLw"}
+- show: Brain Inspired
+  title: "BI 125 Doris Tsao, Tony Zador, Blake Richards: NAISys"
+  date: 2022-01-30
+  host: Paul Middlebrooks
+  with: Doris Tsao and Blake Richards
+  url: https://braininspired.co/podcast/125/
+  also:
+    - {name: YouTube, url: "https://www.youtube.com/watch?v=orn7hMTOP_k"}
+  description: Doris, Tony, and Blake are the organizers for this year's NAISys conference.
+- show: The Learning Salon
+  title: The Learning Salon with Anthony Zador
+  date: 2020-09-25
+  host: Ida Momennejad and John Krakauer
+  url: https://www.youtube.com/watch?v=wSRPSiz6IGo
+- show: Brain Inspired
+  title: "BI 034 Tony Zador: How DNA and Evolution Can Inform AI"
+  date: 2019-05-08
+  host: Paul Middlebrooks
+  url: https://brain-inspired.castos.com/episodes/bi-034-tony-zador-how-dna-and-evolution-can-inform-ai
+  also:
+    - {name: YouTube, url: "https://www.youtube.com/watch?v=nN9uh04KKno"}
+- show: Base Pairs (Cold Spring Harbor Laboratory)
+  title: "Episode 7: The brain atlas"
+  date: 2016-12-14
+  host: Brian Stallard and co-host Andrea
+  url: https://www.cshl.edu/podcasts/brain-atlas-base-pairs-episode-7/
+  description: We explore some of the problems neuropsychiatric drug discovery faces… and how a single, simple method may help.
+- show: CSHL Leading Strand
+  title: "79th Symposium: Cognition (interview by Gary Stix)"
+  date: 2014-06-06
+  host: Gary Stix (Scientific American)
+  url: https://www.youtube.com/watch?v=tF0rqUhO3fQ
