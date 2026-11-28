@@ -70,7 +70,7 @@ body {
 /* Blue titles (Tony, 28 Nov 2026): deep navy for essay titles, lighter blue for
    "Published elsewhere"; light blues in dark mode. Body text unchanged. */
 :root { --title-blue: #1f3a68; --title-blue-light: #4a78b5; }
-.dark { --title-blue: #9cc0ee; --title-blue-light: #7fa6d6; }
+[data-theme="dark"] { --title-blue: #9cc0ee; --title-blue-light: #7fa6d6; }
 .post-entry .entry-header h2,
 .post-title,
 .post-content h1, .post-content h2, .post-content h3 { color: var(--title-blue); }
