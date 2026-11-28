@@ -7,12 +7,12 @@ multicolored neurons Tony reuses in his talks), then writes the favicon set to
 """
 import os
 import numpy as np
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, '..', 'static')
-CROP = (200, 120, 720, 640)   # part of brainbow.png that fills the brain
+CROP = (0, 40, 520, 560)      # part of brainbow.png that fills the brain (its most purple region)
 M = 1024                      # master size
 
 # 1. Brain silhouette from the lab-site drawing (drop the cable below the brain).
@@ -25,7 +25,8 @@ lab, n = nd.label(m)
 m = lab == (np.argmax(nd.sum(m, lab, range(1, n + 1))) + 1)
 m = nd.binary_opening(m, iterations=3)
 mask = Image.fromarray((m * 255).astype(np.uint8))
-mask = mask.crop(mask.getbbox()).resize((mask.width * 2, mask.height * 2), Image.NEAREST)
+mask = mask.crop(mask.getbbox())
+mask = mask.resize((mask.width * 2, mask.height * 2), Image.NEAREST)
 w, h = mask.size
 s = M * 0.94 / max(w, h)
 mask = mask.resize((int(w * s), int(h * s)), Image.BICUBIC).filter(ImageFilter.GaussianBlur(26))
@@ -33,9 +34,8 @@ mask = mask.point(lambda v: 255 if v > 128 else 0).filter(ImageFilter.GaussianBl
 alpha = Image.new('L', (M, M), 0)
 alpha.paste(mask, ((M - mask.width) // 2, (M - mask.height) // 2))
 
-# 2. Fill with the Brainbow crop, colors boosted so they hold up at 16 px.
+# 2. Fill with the Brainbow crop in its original colors (Tony: keep the palette, especially the purple).
 fill = Image.open(os.path.join(HERE, 'brainbow.png')).convert('RGB').crop(CROP).resize((M, M), Image.LANCZOS)
-fill = ImageEnhance.Contrast(ImageEnhance.Color(fill).enhance(1.45)).enhance(1.25)
 icon = fill.convert('RGBA')
 icon.putalpha(alpha)
 icon.save(os.path.join(HERE, 'icon-master-1024.png'))
