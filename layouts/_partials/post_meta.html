@@ -1,5 +1,8 @@
 {{- /* Lil'Log-style meta line: "Date: … | Estimated Reading Time: … | Author: …" */ -}}
 {{- $meta := slice }}
+{{- with .Params.outlet -}}
+    {{- $meta = $meta | append (printf "Published in <em>%s</em>" .) }}
+{{- end }}
 {{- if not .Date.IsZero -}}
     {{- $meta = $meta | append (printf "Date: <span title='%s'>%s</span>" (.Date | time.Format "2006-01-02T15:04:05-07:00") (.Date | time.Format (default ":date_long" site.Params.DateFormat))) }}
 {{- end }}

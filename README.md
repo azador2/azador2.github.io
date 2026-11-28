@@ -73,6 +73,10 @@ To moderate, open the post's thread in Discussions while signed in as azador2. O
 
 To preview before pushing, install Hugo (`brew install hugo`) and run `hugo server` in this folder, then open http://localhost:1313.
 
+## Published elsewhere
+
+Essays Tony first published in other outlets (The Transmitter, Scientific American, the Observer) live in `content/published/`, one file each, with the full text copied from the published version, its figures in `static/images/published/<essay>/`, and a note at the top linking to the original. They appear only under the **Published elsewhere** menu item (`/published/`), never in the home-page list, Archive or RSS feed: `mainSections: [posts]` in `hugo.yaml` keeps them off the home page and Archive, and `hiddenInRss` in `content/published/_index.md` keeps them out of the feed. Front matter adds `outlet:`, `original_url:` and, for Transmitter pieces, `doi:`; the outlet shows in the meta line (`layouts/_partials/post_meta.html`). They have no comment box (comments are for `posts` only). Styling for the top note, section breaks and photo credits: `assets/css/extended/published.css`.
+
 ## Other files
 
 - `hugo.yaml`: site title, menu and theme settings.

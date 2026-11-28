@@ -9,6 +9,7 @@ outputs:
 
 params:
   description: Essays
+  mainSections: [posts]      # home feed, Archive and RSS list only my own posts; reprints live in content/published/
   images: ["images/card.png"]   # site-wide link-preview card (og:image / twitter:image)
   author: Tony Zador
   defaultTheme: auto        # follows the reader's system setting until they click the toggle
@@ -39,6 +40,10 @@ menu:
       name: Posts
       url: /
       weight: 10
+    - identifier: published
+      name: Published elsewhere
+      url: /published/
+      weight: 15
     - identifier: archives
       name: Archive
       url: /archives/
