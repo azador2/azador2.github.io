@@ -81,9 +81,28 @@ Essays Tony first published in other outlets (The Transmitter, Scientific Americ
 
 The **Podcasts** menu item (`/podcasts/`) lists Tony's podcast and interview appearances, newest first. The list lives in `data/podcasts.yaml`, one entry per appearance (show, episode title, date, host, other guests, link, optional extra links, and a one-line description only where the show gives one). To add an episode, add an entry there; the order is by `date`. The page itself is `content/podcasts.md` (front matter only), rendered by `layouts/podcasts.html` and styled by `assets/css/extended/podcasts.css`. It is not a section, so nothing on it reaches the home page, Archive or RSS feed.
 
+## Publications page
+
+`https://azador2.github.io/publications/` lists every publication in Tony's CV, built from the CV's own bibliography (`lab stuff/my cv/cv-biblatex/zador.bib` in the Docs folder). The page, `content/publications.md`, is generated: don't edit it by hand. To update it after the CV changes:
+
+```
+python3 tools/build_publications.py              # rebuild the page from zador.bib
+python3 tools/build_publications.py --sync-pdfs  # also recopy the PDFs (needed when a PDF is added or replaced)
+git add content/publications.md tools/zador.bib static/pubs tools/pdf_sources.tsv
+git commit -m "Update publications"
+git push
+```
+
+- **Grouping** follows `zador_cv.tex`: entries with `keywords = {refereed}` go under "Research Papers", `keywords = {review}` under "Reviews, Chapters & Commentary"; inside each, years newest first, and within a year by first author. An entry with neither keyword is left out, as in the CV.
+- **Format**: authors (Tony in bold), year, title, journal in italics with volume, issue and pages, then a DOI or arXiv link when the .bib has one and a PDF link when there is a PDF.
+- **PDFs** live in `static/pubs/<bib key>.pdf`. `tools/pdf_sources.tsv` says which file on disk each comes from (mostly `PDF/my-papers/`) and which version it is: `preprint`, `manuscript` (author's manuscript), `publisher-OA` (publisher's open-access PDF), `publisher` (publisher's typeset PDF) and so on. To add a PDF for a new paper, add a line `key<TAB>path relative to the Docs folder<TAB>version` and run with `--sync-pdfs`; PDFs over 8 MB are compressed with ghostscript. A URL in the path column marks a preprint downloaded from bioRxiv, kept only in `static/pubs/`.
+- Each run copies the CV's `zador.bib` to `tools/zador.bib`, so the repo holds the version the page was built from; on a machine without the Docs folder the script uses that copy.
+- Styling: `assets/css/extended/publications.css`.
+
 ## Other files
 
 - `hugo.yaml`: site title, menu and theme settings.
+- `tools/build_publications.py`, `tools/bibparse.py`, `tools/pdf_sources.tsv`, `static/pubs/`: the Publications page (see above).
 - `content/about.md`: the About page.
 - `content/archives.md`, `content/search.md`: the Archive and Search pages.
 - `layouts/_partials/post_meta.html`: the "Date | Estimated Reading Time | Author" line, styled after Lil'Log.

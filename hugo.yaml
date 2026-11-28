@@ -48,6 +48,10 @@ menu:
       name: Podcasts
       url: /podcasts/
       weight: 18
+    - identifier: publications
+      name: Publications
+      url: /publications/
+      weight: 19
     - identifier: archives
       name: Archive
       url: /archives/
