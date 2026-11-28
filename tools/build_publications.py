@@ -160,10 +160,11 @@ def entry_html(x, pdf):
         links.insert(0, ('DOI', f'https://doi.org/{x["doi"]}'))
     if pdf:
         links.insert(0, ('PDF', f'/pubs/{pdf}'))
-    # Tony, 28 Nov 2026: links open in a new tab instead of replacing the page
+    # Tony, 28 Nov 2026: DOI, arXiv and other external links open in a new tab; the PDF
+    # links stay as they are
     link_html = ''.join(
         f' <a class="pub-link{" pub-pdf" if lab == "PDF" else ""}" href="{html.escape(u)}"'
-        f' target="_blank" rel="noopener">{lab}</a>'
+        + ('' if lab == 'PDF' else ' target="_blank" rel="noopener"') + f'>{lab}</a>'
         for lab, u in links)
     return (f'<li class="pub" id="{html.escape(x["key"])}">{authors} ({html.escape(year)}). '
             f'{title} {venue}.{link_html}</li>')
