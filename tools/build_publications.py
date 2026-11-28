@@ -91,7 +91,7 @@ def fmt_authors(field):
             out.append('et al.' if i == len(parts) - 1 else '\u2026')
             continue
         txt = html.escape(txt)
-        out.append(f'<strong>{txt}</strong>' if tony else txt)
+        out.append(txt)  # Tony, 28 Nov 2026: journal in bold, not his name
     s = ', '.join(out)
     return s.replace(', et al.', ' et al.')
 
@@ -116,7 +116,7 @@ def entry_html(x, pdf):
     t = x['type']
     if t in ('article', 'inproceedings'):
         j = delatex(x.get('journal') or x.get('booktitle', ''))
-        venue = f'<em>{html.escape(j)}</em>'
+        venue = f'<strong><em>{html.escape(j)}</em></strong>'
         vol, num, pages = x.get('volume'), x.get('number'), x.get('pages')
         if vol:
             venue += f' {html.escape(vol)}'
@@ -133,7 +133,7 @@ def entry_html(x, pdf):
         bits = []
         if x.get('editor'):
             bits.append(fmt_editors(x['editor']))
-        bt = f'<em>{html.escape(delatex(x["booktitle"]))}</em>'
+        bt = f'<strong><em>{html.escape(delatex(x["booktitle"]))}</em></strong>'
         if x.get('edition'):
             bt += f', {html.escape(x["edition"])} edition'
         bits.append(bt)
@@ -146,7 +146,7 @@ def entry_html(x, pdf):
     elif t == 'unpublished':
         m = re.match(r'(arXiv|bioRxiv):\s*(\S+)', note)
         if m:
-            venue = f'<em>{m.group(1)}</em> {html.escape(m.group(2))}'
+            venue = f'<strong><em>{m.group(1)}</em></strong> {html.escape(m.group(2))}'
             if m.group(1) == 'arXiv':
                 links.append(('arXiv', f'https://arxiv.org/abs/{m.group(2)}'))
             elif re.fullmatch(r'\d{6}', m.group(2)):
