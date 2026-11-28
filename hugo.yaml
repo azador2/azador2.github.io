@@ -16,7 +16,7 @@ params:
   ShowPostNavLinks: true
   ShowBreadCrumbs: false
   ShowCodeCopyButtons: true
-  ShowToc: false            # no per-post table of contents
+  ShowToc: true             # ToC shown automatically on long posts; rule in layouts/_partials/toc.html
   TocOpen: false
   hideFooter: false
   disableSpecial1stPost: true   # every post card looks the same, as on Lil'Log

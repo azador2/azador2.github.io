@@ -1,0 +1,23 @@
+{{- /*
+  Automatic table of contents. PaperMod's own single.html calls this partial only
+  when ShowToc is true, which hugo.yaml sets site-wide. This wrapper then decides:
+  - front matter `ShowToc: true`  -> always show the ToC
+  - front matter `ShowToc: false` -> never show it (single.html skips this partial)
+  - not set -> show it only if the post has at least 3 headings or at least 1500 words
+  The ToC itself is PaperMod's, copied unchanged into toc_papermod.html (a partial
+  can't call the theme file it overrides).
+*/ -}}
+{{- $minHeadings := 3 -}}
+{{- $minWords := 1500 -}}
+{{- $show := false -}}
+{{- if isset .Params "showtoc" -}}
+  {{- $show = .Params.showtoc -}}
+{{- else -}}
+  {{- $headers := findRE "<h[1-6].*?>(.|\n)+?</h[1-6]>" .Content -}}
+  {{- if or (ge (len $headers) $minHeadings) (ge .WordCount $minWords) -}}
+    {{- $show = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if $show -}}
+  {{- partial "toc_papermod.html" . -}}
+{{- end -}}

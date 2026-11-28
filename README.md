@@ -31,14 +31,24 @@ Source for the essay site at https://azador2.github.io. It is built with [Hugo](
 
    The site rebuilds automatically and the essay is usually live about one minute after the push. Build status is under the repo's **Actions** tab; a red X means the build failed and the site was left unchanged.
 
+### Reading time and table of contents
+
+- **Estimated reading time** shows under every post title ("Estimated Reading Time: 3 min"), computed by Hugo from the word count. To hide it on one post, add `ShowReadingTime: false` to its front matter.
+- **Table of contents**: a clickable "Table of Contents" box, collapsed until clicked as on Lil'Log, linking to each heading. It appears automatically on posts with **at least 3 headings** (`##`, `###` and so on) **or at least 1500 words**; shorter posts get none. A post with no headings never gets one, since there is nothing to list. To override the rule for one post, add one line to its front matter:
+  - `ShowToc: true` always shows it;
+  - `ShowToc: false` never shows it.
+
+  The thresholds are set at the top of `layouts/_partials/toc.html`.
+
 To preview before pushing, install Hugo (`brew install hugo`) and run `hugo server` in this folder, then open http://localhost:1313.
 
 ## Other files
 
-- `hugo.yaml`: site title, menu and theme settings (tables of contents are off).
+- `hugo.yaml`: site title, menu and theme settings.
 - `content/about.md`: the About page.
 - `content/archives.md`, `content/search.md`: the Archive and Search pages.
 - `layouts/_partials/post_meta.html`: the "Date | Estimated Reading Time | Author" line, styled after Lil'Log.
+- `layouts/_partials/toc.html`: the automatic table-of-contents rule; it hands off to `toc_papermod.html`, an unchanged copy of PaperMod's own table of contents.
 - `themes/PaperMod/`: the theme, a git submodule. After a fresh clone, run `git submodule update --init`.
 - `.github/workflows/hugo.yml`: the build and deploy workflow.
 - `content/posts/2026-11-28-test-post.md`: placeholder post; delete it once a real essay is up.
