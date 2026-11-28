@@ -9,6 +9,7 @@ outputs:
 
 params:
   description: Essays
+  images: ["images/card.png"]   # site-wide link-preview card (og:image / twitter:image)
   author: Tony Zador
   defaultTheme: auto        # follows the reader's system setting until they click the toggle
   disableThemeToggle: false

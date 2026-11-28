@@ -16,8 +16,8 @@ Source for the essay site at https://azador2.github.io. It is built with [Hugo](
    ```
 
    Optional fields:
-   - `description: "A subtitle"` shows in italics under the title on the post page, and is the text Google shows under the link.
-   - `summary: "One or two sentences"` sets the text shown under the title on the home page. Without it, the home page shows the opening lines of the essay.
+   - `description: "A subtitle"` shows in italics under the title on the post page.
+   - `summary: "..."` overrides the preview text (see "Preview text and link cards" below). Normally leave it out.
    - `draft: true` keeps the essay off the site until you remove the line.
    - `tags: ["neuroscience", "AI"]` tags the essay.
 
@@ -41,6 +41,23 @@ Source for the essay site at https://azador2.github.io. It is built with [Hugo](
 
   The thresholds are set at the top of `layouts/_partials/toc.html`.
 
+### Preview text and link cards
+
+- **Preview text.** Under each title on the home page, and in the description that Google, Twitter/X, Slack, iMessage and so on show with a link to the post, the site uses the essay's own opening sentence, word for word, as Lil'Log does. This is automatic: it takes the first sentence of the first ordinary paragraph, skipping headings, block quotes and images, and adds the second sentence if the first is under 8 words. To choose the text yourself (for instance if the first sentence contains an abbreviation such as "Dr." that cuts it short), paste the sentence(s) into the front matter as one line:
+
+  ```
+  summary: "The exact opening sentence of the essay."
+  ```
+
+  The rule lives in `layouts/_partials/preview.html`.
+- **Link-preview image.** Every page shares one card image, `static/images/card.png` (1200x630: the brain, "Tony Zador", "Essays"; rebuilt by `icon-source/make_card.py`), set by `images:` under `params:` in `hugo.yaml`. Links shared on social media and in messaging apps show it as a large card. To give one essay its own card, put the image in `static/images/` and add to that essay's front matter:
+
+  ```
+  images: ["images/my-essay-card.png"]
+  ```
+
+  (1200x630 PNG or JPG works best). Alternatively, `cover:` with `image: "images/file.png"` sets the card and also shows the image at the top of the post.
+
 To preview before pushing, install Hugo (`brew install hugo`) and run `hugo server` in this folder, then open http://localhost:1313.
 
 ## Other files
@@ -49,6 +66,7 @@ To preview before pushing, install Hugo (`brew install hugo`) and run `hugo serv
 - `content/about.md`: the About page.
 - `content/archives.md`, `content/search.md`: the Archive and Search pages.
 - `layouts/_partials/post_meta.html`: the "Date | Estimated Reading Time | Author" line, styled after Lil'Log.
+- `layouts/_partials/preview.html`: the opening-sentence preview rule. `layouts/list.html`, `layouts/_partials/head.html` and `layouts/_partials/templates/{opengraph,twitter_cards,schema_json}.html` are copies of PaperMod's files changed only to use it.
 - `layouts/_partials/toc.html`: the automatic table-of-contents rule; it hands off to `toc_papermod.html`, an unchanged copy of PaperMod's own table of contents.
 - `themes/PaperMod/`: the theme, a git submodule. After a fresh clone, run `git submodule update --init`.
 - `.github/workflows/hugo.yml`: the build and deploy workflow.

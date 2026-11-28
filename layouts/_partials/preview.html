@@ -1,0 +1,34 @@
+{{- /*
+  Preview text for a page: the essay's own opening sentence, word for word.
+  Used for the home-page listing, meta description, og:description and
+  twitter:description. A `summary:` line in the front matter wins; otherwise
+  the first sentence of the first ordinary paragraph is taken automatically
+  (the first two if the first is under 8 words). Headings, quotes, images,
+  lists and HTML blocks are skipped; footnote markers are dropped.
+  Returns "" for pages with no prose (home, archive, search).
+*/ -}}
+{{- $out := "" -}}
+{{- if .IsPage -}}
+  {{- with .Params.summary -}}
+    {{- $out = . | markdownify | plainify | htmlUnescape -}}
+  {{- else -}}
+    {{- $para := "" -}}
+    {{- range split (replace .RawContent "\r\n" "\n") "\n\n" -}}
+      {{- $t := trim . " \n\t" -}}
+      {{- if and (not $para) $t (not (findRE "^(#|>|!\\[|<|\\||-{3,}|\\* |- |\\+ |[0-9]+\\. |\\[\\^|```|\\{\\{)" $t 1)) -}}
+        {{- $para = $t -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $para = replaceRE `\[\^[^\]]+\]` "" $para -}}
+    {{- $para = $para | markdownify | plainify | htmlUnescape -}}
+    {{- $para = trim (replaceRE `\s+` " " $para) " " -}}
+    {{- /* A sentence ends at . ? or ! (plus closing quotes/brackets) followed by a space and a capital, or at the end. */ -}}
+    {{- $marked := replaceRE `([.?!]+["”’)\]]*) +(["“‘(]?[A-Z0-9])` "$1\x00$2" $para -}}
+    {{- $sents := split $marked "\x00" -}}
+    {{- $out = index $sents 0 -}}
+    {{- if and (lt (len (split $out " ")) 8) (gt (len $sents) 1) -}}
+      {{- $out = printf "%s %s" $out (index $sents 1) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (trim $out " \n\t") -}}
