@@ -189,7 +189,7 @@ comments: false
 </ul>
 <h3 class="pub-year">1991</h3>
 <ul class="pubs">
-<li class="pub" id="Brown1991">Brown T, <strong>Zador AM</strong>, Mainen Z, Claiborne B (1991). Self-organization of hebbian synapses in hippocampal neurons. <em>Advances in Neural Information Processing Systems</em> 3:39–45.</li>
+<li class="pub" id="Brown1991">Brown T, <strong>Zador AM</strong>, Mainen Z, Claiborne B (1991). Self-organization of hebbian synapses in hippocampal neurons. <em>Advances in Neural Information Processing Systems</em> 3:39–45. <a class="pub-link pub-pdf" href="/pubs/Brown1991.pdf">PDF</a></li>
 <li class="pub" id="Zador1991"><strong>Zador AM</strong>, Claiborne B, Brown T (1991). Nonlinear pattern separation in single hippocampal neurons with active dendritic membrane. <em>Advances in Neural Information Processing Systems</em> 4:51–58. <a class="pub-link pub-pdf" href="/pubs/Zador1991.pdf">PDF</a></li>
 </ul>
 <h3 class="pub-year">1990</h3>
@@ -226,11 +226,11 @@ comments: false
 </ul>
 <h3 class="pub-year">2015</h3>
 <ul class="pubs">
-<li class="pub" id="Lee2015">Lee AM, Tai LH, <strong>Zador AM</strong>, Wilbrecht L (2015). Between the primate and ‘reptilian’ brain: Rodent models demonstrate the role of corticostriatal circuits in decision making. In <em>Neuroscience</em>.</li>
+<li class="pub" id="Lee2015">Lee AM, Tai LH, <strong>Zador AM</strong>, Wilbrecht L (2015). Between the primate and ‘reptilian’ brain: Rodent models demonstrate the role of corticostriatal circuits in decision making. In <em>Neuroscience</em>. <a class="pub-link pub-pdf" href="/pubs/Lee2015.pdf">PDF</a></li>
 </ul>
 <h3 class="pub-year">2014</h3>
 <ul class="pubs">
-<li class="pub" id="Livneh2014">Livneh U, <strong>Zador AM</strong> (2014). Sensory systems: Sound processing takes motor control. <em>Nature</em> 513:180–181.</li>
+<li class="pub" id="Livneh2014">Livneh U, <strong>Zador AM</strong> (2014). Sensory systems: Sound processing takes motor control. <em>Nature</em> 513:180–181. <a class="pub-link pub-pdf" href="/pubs/Livneh2014.pdf">PDF</a></li>
 <li class="pub" id="Marblestone2014">Marblestone A, Daugharthy E, Kalhor R, Peikon I, Kebschull J, Shipman S, Mishchenko Y, Lee J, <strong>Zador AM</strong> et al. (2014). Rosetta Brains: A strategy for molecularly-annotated connectomics. <em>arXiv</em> 1404.5103. <a class="pub-link pub-pdf" href="/pubs/Marblestone2014.pdf">PDF</a> <a class="pub-link" href="https://arxiv.org/abs/1404.5103">arXiv</a></li>
 </ul>
 <h3 class="pub-year">2013</h3>
@@ -247,7 +247,7 @@ comments: false
 </ul>
 <h3 class="pub-year">2006</h3>
 <ul class="pubs">
-<li class="pub" id="DeWeese2006b">DeWeese M, <strong>Zador AM</strong> (2006). Neurobiology: efficiency measures. <em>Nature</em> 439:920–921.</li>
+<li class="pub" id="DeWeese2006b">DeWeese M, <strong>Zador AM</strong> (2006). Neurobiology: efficiency measures. <em>Nature</em> 439:920–921. <a class="pub-link pub-pdf" href="/pubs/DeWeese2006b.pdf">PDF</a></li>
 </ul>
 <h3 class="pub-year">2005</h3>
 <ul class="pubs">
@@ -284,13 +284,13 @@ comments: false
 </ul>
 <h3 class="pub-year">1995</h3>
 <ul class="pubs">
-<li class="pub" id="Stevens1995">Stevens C, <strong>Zador AM</strong> (1995). Neural coding: The enigma of the brain. <em>Current Biology</em> 5(12):1370–1371.</li>
+<li class="pub" id="Stevens1995">Stevens C, <strong>Zador AM</strong> (1995). Neural coding: The enigma of the brain. <em>Current Biology</em> 5(12):1370–1371. <a class="pub-link pub-pdf" href="/pubs/Stevens1995.pdf">PDF</a></li>
 </ul>
 <h3 class="pub-year">1992</h3>
 <ul class="pubs">
 <li class="pub" id="Brown1992">Brown T, <strong>Zador AM</strong>, Mainen Z, Claiborne B (1992). Hebbian computations in hippocampal dendrites and spines. In T. McKenna, J. Davis, S. F. Zornetzer (eds.), <em>Single Neuron Computation</em>, pp. 81–116. Academic Press, San Diego, CA.</li>
 <li class="pub" id="Claiborne1992">Claiborne B, <strong>Zador AM</strong>, Mainen Z, Brown T (1992). Computational models of hippocampal neurons. In T. McKenna, J. Davis, S. F. Zornetzer (eds.), <em>Single Neuron Computation</em>, pp. 62–80. Academic Press, San Diego, CA.</li>
-<li class="pub" id="Koch1992">Koch C, <strong>Zador AM</strong>, Brown T (1992). Dendritic spines: convergence of theory and experiment. <em>Science</em> 256:973–974.</li>
+<li class="pub" id="Koch1992">Koch C, <strong>Zador AM</strong>, Brown T (1992). Dendritic spines: convergence of theory and experiment. <em>Science</em> 256:973–974. <a class="pub-link pub-pdf" href="/pubs/Koch1992.pdf">PDF</a></li>
 </ul>
 <h3 class="pub-year">1991</h3>
 <ul class="pubs">
