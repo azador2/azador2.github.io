@@ -16,6 +16,7 @@ Source for the essay site at https://azador2.github.io. It is built with [Hugo](
    ```
 
    Optional fields:
+   - `description: "A subtitle"` shows in italics under the title on the post page, and is the text Google shows under the link.
    - `summary: "One or two sentences"` sets the text shown under the title on the home page. Without it, the home page shows the opening lines of the essay.
    - `draft: true` keeps the essay off the site until you remove the line.
    - `tags: ["neuroscience", "AI"]` tags the essay.
@@ -51,4 +52,3 @@ To preview before pushing, install Hugo (`brew install hugo`) and run `hugo serv
 - `layouts/_partials/toc.html`: the automatic table-of-contents rule; it hands off to `toc_papermod.html`, an unchanged copy of PaperMod's own table of contents.
 - `themes/PaperMod/`: the theme, a git submodule. After a fresh clone, run `git submodule update --init`.
 - `.github/workflows/hugo.yml`: the build and deploy workflow.
-- `content/posts/2026-11-28-test-post.md`: placeholder post; delete it once a real essay is up.
