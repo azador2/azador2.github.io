@@ -3,7 +3,7 @@ title: "The Convex Hull of Knowledge"
 description: "What AI reveals about the fundamental difference between mathematics and biology, and why biological knowledge will continue to advance slowly"
 date: 2026-11-28T12:29:00-05:00
 author: Tony Zador
-summary: "Last week, one of the most celebrated problems in mathematics, the Riemann hypothesis, was proved by a mathematician working with an AI agent."
+summary: "Now that AI has helped prove the Riemann hypothesis using only mathematics we already had, how much biology could it work out from experiments already done, without anyone running a new one?"
 ---
 
 Last week, one of the most celebrated problems in mathematics, the Riemann hypothesis, was proved by a mathematician working with an AI agent. The proof, developed by Levent Alpöge in collaboration with Claude, has passed independent computational verification. It is therefore likely to be valid. Yet mathematicians are still trying to understand it.

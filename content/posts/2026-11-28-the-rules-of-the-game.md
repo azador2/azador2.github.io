@@ -3,7 +3,7 @@ title: "The Rules of the Game"
 description: "How seemingly technical rules explain why the rich are getting richer"
 date: 2026-11-28T09:37:00-05:00
 author: Tony Zador
-summary: "Why are basketball players so tall, football linemen so heavy, and soccer players so much closer to ordinary size?"
+summary: "Just as the rules of basketball favor tall players, the laws of copyright and patents favor software companies and drug makers."
 ---
 
 ## Why basketball players are tall
