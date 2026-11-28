@@ -1,0 +1,48 @@
+baseURL: https://azador2.github.io/
+locale: en-us
+title: Tony Zador
+theme: PaperMod
+enableRobotsTXT: true
+
+outputs:
+  home: [HTML, RSS, JSON]   # JSON feeds the Search page
+
+params:
+  description: Essays
+  author: Tony Zador
+  defaultTheme: auto        # follows the reader's system setting until they click the toggle
+  disableThemeToggle: false
+  ShowReadingTime: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: false
+  ShowCodeCopyButtons: true
+  ShowToc: false            # no per-post table of contents
+  TocOpen: false
+  hideFooter: false
+  disableSpecial1stPost: true   # every post card looks the same, as on Lil'Log
+
+menu:
+  main:
+    - identifier: posts
+      name: Posts
+      url: /
+      weight: 10
+    - identifier: archives
+      name: Archive
+      url: /archives/
+      weight: 20
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 30
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 40
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
