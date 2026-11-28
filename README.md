@@ -40,6 +40,11 @@ Source for the essay site at https://azador2.github.io. It is built with [Hugo](
   - `ShowToc: false` never shows it.
 
   The thresholds are set at the top of `layouts/_partials/toc.html`.
+- **Side outline**: on wide screens (80rem, about 1280px, and up) the box is replaced by a list of the post's title and headings in the left margin, after Stan Kerstjens' essay page. It stays in view while scrolling, each entry jumps to its section, and the section being read is marked (`assets/js/side-toc.js`). It follows the same rule as the box, so `ShowToc: false` in a post's front matter turns both off for that post. Narrower screens and phones show the collapsible box instead.
+
+### Fonts and column
+
+Essay text is set in Palatino (with Book Antiqua, Georgia and so on as fallbacks), headings and everything else in the system sans font, after Stan Kerstjens' page; the text column is 780px wide. Both are set in `assets/css/extended/typography.css`.
 
 ### Preview text and link cards
 
@@ -77,5 +82,7 @@ To preview before pushing, install Hugo (`brew install hugo`) and run `hugo serv
 - `layouts/_partials/preview.html`: the preview-text rule (the `summary:` teaser, else the opening sentence). `layouts/list.html`, `layouts/_partials/head.html` and `layouts/_partials/templates/{opengraph,twitter_cards,schema_json}.html` are copies of PaperMod's files changed only to use it.
 - `layouts/_partials/comments.html`: the giscus comment box (posts only; its light/dark theme follows the site toggle).
 - `layouts/_partials/toc.html`: the automatic table-of-contents rule; it hands off to `toc_papermod.html`, an unchanged copy of PaperMod's own table of contents.
+- `layouts/_partials/side_toc.html`, `assets/css/extended/side-toc.css`, `assets/js/side-toc.js` (loaded by `layouts/_partials/extend_footer.html`): the side outline.
+- `assets/css/extended/typography.css`: fonts and column width.
 - `themes/PaperMod/`: the theme, a git submodule. After a fresh clone, run `git submodule update --init`.
 - `.github/workflows/hugo.yml`: the build and deploy workflow.

@@ -1,0 +1,7 @@
+{{- /* Side outline's scroll marker (posts with a side outline only; the script exits
+     early on any page without one). */ -}}
+{{- if .IsPage }}
+{{- with resources.Get "js/side-toc.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

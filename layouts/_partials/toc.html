@@ -5,7 +5,8 @@
   - front matter `ShowToc: false` -> never show it (single.html skips this partial)
   - not set -> show it only if the post has at least 3 headings or at least 1500 words
   The ToC itself is PaperMod's, copied unchanged into toc_papermod.html (a partial
-  can't call the theme file it overrides).
+  can't call the theme file it overrides). The same rule also brings the side outline
+  (side_toc.html): on wide screens it replaces the box, on narrow ones the box shows.
 */ -}}
 {{- $minHeadings := 3 -}}
 {{- $minWords := 1500 -}}
@@ -20,4 +21,5 @@
 {{- end -}}
 {{- if $show -}}
   {{- partial "toc_papermod.html" . -}}
+  {{- partial "side_toc.html" . -}}
 {{- end -}}

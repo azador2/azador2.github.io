@@ -1,0 +1,98 @@
+/* Side outline: the post's headings as a sticky, clickable list in the left margin, the
+   section being read marked as the page scrolls (assets/js/side-toc.js). After the
+   contents column on Stan Kerstjens' essay page.
+
+   Built by layouts/_partials/side_toc.html, only on posts that get a table of contents
+   (layouts/_partials/toc.html). It needs a margin wide enough to hold it; below that,
+   PaperMod's collapsible "Table of Contents" box shows instead.
+
+   It is a float with a negative margin, so it takes no width from the text beside it, and
+   sticky inside the article, so it rides down beside the essay and stops at its end. */
+:root {
+    --side-toc: 12rem;
+    --side-toc-gap: 2.5rem;
+    --side-toc-accent: #8b2d2d;
+}
+
+[data-theme="dark"] {
+    --side-toc-accent: #e0918d;
+}
+
+nav.side-toc {
+    display: none;
+}
+
+/* 780px column + two margins of 12rem + 2.5rem = about 1250px; 80rem leaves a little air. */
+@media (min-width: 80rem) {
+    details.toc {
+        display: none;
+    }
+
+    nav.side-toc {
+        display: block;
+        float: left;
+        position: sticky;
+        top: 2rem;
+        width: var(--side-toc);
+        margin-left: calc(-1 * (var(--side-toc) + var(--side-toc-gap)));
+        margin-bottom: 1.6rem;
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+    }
+
+    nav.side-toc ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-left: 1px solid var(--border);
+    }
+
+    nav.side-toc li {
+        margin: 0;
+    }
+
+    nav.side-toc a {
+        display: block;
+        margin-left: -1px;
+        padding: 0.32rem 0 0.32rem 0.75rem;
+        border-left: 2px solid transparent;
+        font-family: var(--sans);
+        font-size: 0.775rem;
+        line-height: 1.35;
+        color: var(--secondary);
+        text-decoration: none;
+        text-wrap: pretty;
+    }
+
+    nav.side-toc a.level-3 {
+        padding-left: 1.5rem;
+    }
+
+    /* The essay's title heads the list and links back to the top. */
+    nav.side-toc a.top {
+        font-weight: 650;
+        padding-bottom: 0.55rem;
+    }
+
+    nav.side-toc a:hover {
+        color: var(--primary);
+    }
+
+    nav.side-toc a.here {
+        color: var(--primary);
+        border-left-color: var(--side-toc-accent);
+    }
+}
+
+/* Headings and the title land a little below the window's top edge when jumped to. */
+.post-content h2,
+.post-content h3,
+.post-header {
+    scroll-margin-top: 1.5rem;
+}
+
+@media print {
+    nav.side-toc {
+        display: none;
+    }
+}

@@ -1,0 +1,20 @@
+{{- /*
+  Side outline: the essay's title and its ## and ### headings as a list for the left
+  margin. Called from toc.html, so it appears on exactly the posts that get a table of
+  contents. Shown on wide screens only (assets/css/extended/side-toc.css); the current
+  section is marked by assets/js/side-toc.js, loaded from extend_footer.html.
+*/ -}}
+{{- $headers := findRE "<h[23][^>]*id=\"[^\"]+\"[^>]*>(.|\n)+?</h[23]>" .Content -}}
+{{- if $headers }}
+<nav class="side-toc" aria-label="Sections">
+  <ol>
+    <li><a class="top" href="#top">{{ .Title }}</a></li>
+    {{- range $headers }}
+    {{- $level := index (findRE "[23]" . 1) 0 }}
+    {{- $id := replaceRE "(?s)^.*?id=\"([^\"]+)\".*$" "$1" . }}
+    {{- $text := replaceRE "(?s)<h[23][^>]*>(.+?)</h[23]>" "$1" . | plainify | strings.TrimSpace }}
+    <li><a class="level-{{ $level }}" href="#{{ $id }}">{{ $text | safeHTML }}</a></li>
+    {{- end }}
+  </ol>
+</nav>
+{{- end }}

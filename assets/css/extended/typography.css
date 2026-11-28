@@ -1,0 +1,57 @@
+/* Fonts and column, after Stan Kerstjens' essay page
+   (stankerstjens.github.io/could-a-computer-scientist-build-a-brain/, built with sk-article).
+   Body text is in his Palatino stack; headings and the rest of the interface in his
+   system-sans stack. The column is wider than his 34rem: Tony asked for wider than before. */
+:root {
+    --serif: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L",
+             Georgia, "Times New Roman", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial,
+            sans-serif;
+    --main-width: 780px;   /* PaperMod's default was 720px */
+}
+
+body {
+    font-family: var(--sans);
+}
+
+/* Essay text. 18px (PaperMod's size, a touch above Stan's 17px, which suits his narrower
+   column); his line-height of 1.62. */
+.post-content {
+    font-family: var(--serif);
+    line-height: 1.62;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+}
+
+/* Headings in the sans, at weights and spacing like his. Sizes sit between PaperMod's
+   (32px for ##) and his (about 1.18 x body), so section breaks still stand out. */
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+    font-family: var(--sans);
+    letter-spacing: -0.01em;
+}
+
+.post-content h2 {
+    font-size: 24px;
+    font-weight: 640;
+    margin: 2.6rem 0 0.9rem;
+}
+
+.post-content h3 {
+    font-size: 20px;
+    font-weight: 650;
+}
+
+.post-title {
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+
+.post-content code,
+.post-content pre {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
