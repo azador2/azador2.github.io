@@ -58,3 +58,6 @@ body {
 
 /* Essay subtitle under the title in italics (Tony, 28 Nov 2026) */
 .post-header .post-description { font-style: italic; }
+
+/* Subtitle under each title on the home/list pages in italics (Tony, 28 Nov 2026) */
+.post-entry .entry-content, .post-entry .entry-content p { font-style: italic; }
