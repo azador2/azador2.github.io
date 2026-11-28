@@ -1,0 +1,7 @@
+/* Rounder boxes, matching CoScribe's document cards (texview index.html .card: border-radius 12px).
+   PaperMod draws every box with var(--radius) (8px by default): post cards, the table of
+   contents, search box and results, code blocks, images, tag chips. Raising the variable
+   rounds them all the same way, in light and dark mode. */
+:root {
+    --radius: 12px;
+}
