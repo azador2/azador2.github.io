@@ -76,3 +76,11 @@ body {
 .post-content h1, .post-content h2, .post-content h3 { color: var(--title-blue); }
 .published-elsewhere .pe-heading,
 .pe-entry .entry-header h2 { color: var(--title-blue-light); }
+
+/* Tony, 28 Nov 2026: use the lighter "Published elsewhere" blue for the big
+   headings: essay titles on the home page, podcast titles, Publications section
+   headings. Body text unchanged. */
+.post-entry .entry-header h2,
+.podcast-title, .podcast-title a,
+.page-header h1, .post-title,
+.post-content h2#refereed, .post-content h2[id] , .pub-year { color: var(--title-blue-light); }
