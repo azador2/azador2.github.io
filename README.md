@@ -57,7 +57,7 @@ Essay text is set in Palatino (with Book Antiqua, Georgia and so on as fallbacks
   If a post has no `summary:` line, the site uses the essay's own opening sentence instead, word for word: the first sentence of the first ordinary paragraph, skipping headings, block quotes and images, plus the second sentence if the first is under 8 words. (An abbreviation such as "Dr." can cut that sentence short; a `summary:` line fixes it.)
 
   The rule lives in `layouts/_partials/preview.html`.
-- **Link-preview image.** Every page shares one card image, `static/images/card.png` (1200x630: the brain, "Tony Zador", "Essays"; rebuilt by `icon-source/make_card.py`), set by `images:` under `params:` in `hugo.yaml`. Links shared on social media and in messaging apps show it as a large card. To give one essay its own card, put the image in `static/images/` and add to that essay's front matter:
+- **Link-preview image.** Every page shares one card image, `static/images/card.png` (1200x630: the brain in a jar, "Tony Zador", "Essays"; rebuilt by `icon-source/make_card.py`), set by `images:` under `params:` in `hugo.yaml`. Links shared on social media and in messaging apps show it as a large card. To give one essay its own card, put the image in `static/images/` and add to that essay's front matter:
 
   ```
   images: ["images/my-essay-card.png"]

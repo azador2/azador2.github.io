@@ -29,7 +29,7 @@ params:
     favicon32x32: /favicon-32x32.png
     apple_touch_icon: /apple-touch-icon.png
   label:
-    icon: /android-chrome-192x192.png   # small brain next to "Tony Zador" in the header
+    icon: /android-chrome-192x192.png   # brain-in-a-jar icon next to "Tony Zador" in the header
     iconHeight: 28
 
 menu:

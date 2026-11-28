@@ -1,13 +1,15 @@
 """Build the site-wide link-preview card, ../static/images/card.png (1200x630).
 
-The Brainbow-filled brain from make_icons.py (icon-master-1024.png, original
-colors) on the left, "Tony Zador" and "Essays" on the right, on white.
-Run make_icons.py first if the icon changes. Needs pillow (macOS fonts).
+Tony's brain in a jar (cut out by make_icons.py) on the left, "Tony Zador" and
+"Essays" on the right, on white.
+Run make_icons.py first if the icon changes. Needs numpy, scipy and pillow (macOS fonts).
 """
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 OUT = os.path.join(HERE, '..', 'static', 'images', 'card.png')
 W, H = 1200, 630
 
@@ -29,38 +31,16 @@ sub_f = ImageFont.truetype(rp, 50, index=ri)
 
 card = Image.new('RGBA', (W, H), (255, 255, 255, 255))
 
-# Brain: same silhouette and Brainbow crop as make_icons.py, rebuilt here with
-# padding before the blur so the top of the brain stays round at this size.
-import numpy as np
-from scipy import ndimage as nd
-from PIL import ImageFilter
-im = np.array(Image.open(os.path.join(HERE, 'brain-outline-zadorlab.png')).convert('RGBA')).astype(float)
-ink = (im[..., 3] > 60) & (im[..., :3].mean(-1) < 160)
-ink[158:, :] = False
-m = nd.binary_closing(ink, structure=np.ones((3, 3)), iterations=5)
-m = nd.binary_fill_holes(m)
-lab, n = nd.label(m)
-m = lab == (np.argmax(nd.sum(m, lab, range(1, n + 1))) + 1)
-m = nd.binary_opening(m, iterations=3)
-mask = Image.fromarray((m * 255).astype(np.uint8))
-mask = mask.crop(mask.getbbox())
-S = 4   # work at 4x the final size, then downsample
-bh = 380
-bw = round(mask.width * bh / mask.height)
-mask = mask.resize((bw * S, bh * S), Image.BICUBIC)
-pad = Image.new('L', (mask.width + 200 * S // 4, mask.height + 200 * S // 4), 0)
-pad.paste(mask, (100 * S // 4, 100 * S // 4))
-pad = pad.filter(ImageFilter.GaussianBlur(26 * S * bh / 960)).point(lambda v: 255 if v > 128 else 0)
-pad = pad.crop(pad.getbbox()).resize((bw, bh), Image.LANCZOS)
-fill = Image.open(os.path.join(HERE, 'brainbow.png')).convert('RGB').crop((0, 40, 520, 560))
-fill = fill.resize((bw, bw), Image.LANCZOS).crop((0, (bw - bh) // 2, bw, (bw - bh) // 2 + bh))
-brain = fill.convert('RGBA')
-brain.putalpha(pad)
+# The jar, cut out by make_icons.py, on the left.
+from make_icons import cutout
+jar = cutout()
+bh = 500
+jar = jar.resize((round(jar.width * bh / jar.height), bh), Image.LANCZOS)
 bx, by = 90, (H - bh) // 2
-card.alpha_composite(brain, (bx, by))
+card.alpha_composite(jar, (bx, by))
 
 d = ImageDraw.Draw(card)
-tx = bx + brain.width + 64
+tx = bx + jar.width + 64
 name, sub = 'Tony Zador', 'Essays'
 nb = d.textbbox((0, 0), name, font=name_f)
 sb = d.textbbox((0, 0), sub, font=sub_f)
@@ -78,6 +58,6 @@ d.rectangle([0, 0, W - 1, H - 1], outline=(235, 235, 235), width=2)
 rgb = card.convert('RGB')
 rgb.save(OUT, optimize=True)
 size = os.path.getsize(OUT)
-if size > 300_000:   # Brainbow's grain makes a big PNG; fall back to a 256-color palette
+if size > 300_000:   # photo makes the PNG too big; fall back to a 256-color palette
     rgb.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(OUT, optimize=True)
 print(OUT, 'raw', size, 'final', os.path.getsize(OUT))
