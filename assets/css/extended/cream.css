@@ -1,7 +1,7 @@
 /* Cream page (Tony, 28 Nov 2026): warm off-white, not white and not tan/beige.
    Light mode only; dark mode keeps PaperMod's defaults. */
 :root:not(.dark) {
-  --theme: #fffcf2;   /* page */
-  --entry: #fffefa;   /* post cards, a hair lighter than the page */
-  --code-bg: #f7f3e6;
+  --theme: #fdfcf8;   /* page */
+  --entry: #fefefc;   /* post cards, a hair lighter than the page */
+  --code-bg: #f5f3ec;
 }
