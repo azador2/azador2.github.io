@@ -55,3 +55,6 @@ body {
 .post-content pre {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
+
+/* Essay subtitle under the title in italics (Tony, 28 Nov 2026) */
+.post-header .post-description { font-style: italic; }
