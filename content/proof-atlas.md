@@ -1,8 +1,8 @@
 ---
 title: "An Atlas of the Riemann Proof"
 url: "/proof-atlas/"
-description: "Mathematicians say proofs found with AI range across more of mathematics than human proofs do. A map of five proofs, two of them found with AI, to see what that looks like."
-summary: "A map of which fields of mathematics five proofs draw on, two of them found with AI."
+description: "An interactive map comparing how broadly AI- vs human-proved theorems draw on different math fields, including the 2026 proof of the Riemann hypothesis."
+summary: "An interactive map comparing how broadly AI- vs human-proved theorems draw on different math fields, including the 2026 proof of the Riemann hypothesis."
 author: Tony Zador
 ShowReadingTime: false
 ShowPostNavLinks: false
