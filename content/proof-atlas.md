@@ -4,6 +4,7 @@ url: "/proof-atlas/"
 description: "An interactive map comparing how broadly AI- vs human-proved theorems draw on different math fields, including the 2026 proof of the Riemann hypothesis."
 summary: "An interactive map comparing how broadly AI- vs human-proved theorems draw on different math fields, including the 2026 proof of the Riemann hypothesis."
 author: Tony Zador
+images: ["images/proof-atlas-card.png"]   # link-preview card: the map, not the site-wide brain card
 ShowReadingTime: false
 ShowPostNavLinks: false
 ShowToc: false
