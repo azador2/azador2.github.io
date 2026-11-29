@@ -12,4 +12,20 @@
 .pa-status { min-height: 1.4em; margin: 6px 2px 0; font: 600 12px/1.4 system-ui, -apple-system, sans-serif; color: var(--secondary); }
 .pa-note { margin: 6px 2px 0; font: 13px/1.45 system-ui, -apple-system, sans-serif; color: var(--secondary); min-height: 1.45em; }
 .pa-embed figcaption { margin: 6px 2px 0; font: 13px/1.45 system-ui, -apple-system, sans-serif; color: var(--secondary); text-align: left; }
-@media (max-width: 500px) { .pa-embed canvas { aspect-ratio: 1 / 1; } .pa-embed { padding: 8px; } }
+/* Summary bars (two small panels under the map) */
+.pa-summary { margin: 12px 0 0; padding: 10px 2px 0; border-top: 1px solid var(--border); }
+.pa-sum-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; font-family: system-ui, -apple-system, sans-serif; }
+.pa-sum-title { font: 600 12px/1.4 system-ui, -apple-system, sans-serif; color: var(--secondary); margin: 0 0 3px; }
+.pa-sum-row { display: grid; grid-template-columns: 86px 1fr 34px; align-items: center; gap: 6px; width: 100%; padding: 1px 0; border: 0; background: none;
+  font: 12px/1.35 system-ui, -apple-system, sans-serif; color: var(--secondary); text-align: left; cursor: pointer; }
+.pa-sum-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pa-sum-track { position: relative; height: 8px; }
+.pa-sum-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; background: hsl(178 61% 42%); opacity: .45; }
+[data-theme="dark"] .pa-sum-bar, .dark .pa-sum-bar { background: hsl(178 61% 58%); }
+.pa-sum-val { text-align: right; font-variant-numeric: tabular-nums; }
+.pa-sum-row.on { color: var(--primary); font-weight: 600; }
+.pa-sum-row.on .pa-sum-bar { opacity: 1; }
+.pa-sum-row:hover .pa-sum-bar { opacity: .8; }
+.pa-sum-row:focus-visible { outline: 2px solid var(--tertiary); outline-offset: 1px; }
+.pa-embed .pa-summary > figcaption { margin: 6px 0 0; font: 13px/1.45 system-ui, -apple-system, sans-serif; color: var(--secondary); }
+@media (max-width: 500px) { .pa-sum-panels { grid-template-columns: 1fr; }  .pa-embed canvas { aspect-ratio: 1 / 1; } .pa-embed { padding: 8px; } }

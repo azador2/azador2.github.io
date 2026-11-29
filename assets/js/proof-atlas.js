@@ -168,7 +168,37 @@
     function setProof(k) {
       S.proof = S.data.proofs.filter(function (p) { return p.key === k; })[0]; S.pre = null;
       note.textContent = S.proof.fields + ' fields, ' + S.proof.steps.toLocaleString('en-US') + ' steps. ' + S.proof.note;
+      markSummary();
       if (S.mode === 'dot') play(); else draw();
+    }
+
+    // Summary bars under the map: one bar per proof for two measures that do not depend on step order.
+    // Data: static/proof-atlas/atlas-summary.json (pipeline scripts/summary_measures.py). Rows also pick the proof.
+    var sumRoot = root.querySelector('.pa-summary'), sumRows = [];
+    var SCALE = { eff: 12, cross: 0.4 }; // fixed linear axes from 0: 12 fields is the most any proof here touches
+    function markSummary() {
+      sumRows.forEach(function (r) { var on = S.proof && r.key === S.proof.key; r.el.classList.toggle('on', on); r.el.setAttribute('aria-pressed', on); });
+    }
+    function buildSummary(sd) {
+      sumRoot.querySelectorAll('.pa-sum-panel').forEach(function (panel) {
+        var m = panel.getAttribute('data-measure'), box = panel.querySelector('.pa-sum-rows');
+        sd.proofs.forEach(function (p) {
+          var v = p[m], el = document.createElement('button');
+          el.type = 'button'; el.className = 'pa-sum-row';
+          var txt = m === 'eff' ? v.toFixed(1) : Math.round(v * 100) + '%';
+          el.title = m === 'eff'
+            ? p.short + ': ' + v.toFixed(1) + ' effective fields (steps in ' + p.fields + ' fields, ' + p.steps.toLocaleString('en-US') + ' steps)'
+            : p.short + ': ' + p.crossEdges.toLocaleString('en-US') + ' of ' + p.edges.toLocaleString('en-US') + ' dependencies link two fields (' + txt + ')';
+          el.setAttribute('aria-label', el.title);
+          el.innerHTML = '<span class="pa-sum-name"></span><span class="pa-sum-track"><span class="pa-sum-bar"></span></span><span class="pa-sum-val"></span>';
+          el.querySelector('.pa-sum-name').textContent = p.short;
+          el.querySelector('.pa-sum-val').textContent = txt;
+          el.querySelector('.pa-sum-bar').style.width = Math.min(100, 100 * v / SCALE[m]) + '%';
+          el.addEventListener('click', function () { select.value = p.key; setProof(p.key); });
+          box.appendChild(el); sumRows.push({ key: p.key, el: el });
+        });
+      });
+      markSummary();
     }
 
     fetch(root.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (d) {
@@ -184,6 +214,8 @@
       if (mode === 'dot') setMode('dot');
       var tm = (location.hash.match(/t=([\d.]+)/) || [])[1]; // for screenshots: freeze the dot at a fraction of the proof
       if (tm && S.mode === 'dot') { S.playing = false; cancelAnimationFrame(S.raf); S.t = +tm; draw(); }
+      if (sumRoot) fetch(sumRoot.getAttribute('data-src')).then(function (r) { return r.json(); }).then(buildSummary)
+        .catch(function () { sumRoot.hidden = true; });
       var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { S.pre = null; draw(); }, 80); });
       new MutationObserver(function () { S.pre = null; draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }).catch(function (e) { note.textContent = 'The figure could not load (' + e + ').'; });

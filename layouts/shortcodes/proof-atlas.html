@@ -1,5 +1,6 @@
 {{- /* Proof atlas embed (28 Nov 2026). Data: static/proof-atlas/atlas-embed.json; script: assets/js/proof-atlas.js;
-       styles: assets/css/extended/proof-atlas.css. Built by the atlas pipeline, scripts/embed_data.py. */ -}}
+       styles: assets/css/extended/proof-atlas.css. Built by the atlas pipeline, scripts/embed_data.py.
+       Optional summary="caption" adds two bar charts (static/proof-atlas/atlas-summary.json, scripts/summary_measures.py). */ -}}
 <figure class="pa-embed" data-src="{{ "proof-atlas/atlas-embed.json" | relURL }}">
   <div class="pa-controls">
     <select aria-label="Choose a proof"></select>
@@ -13,6 +14,15 @@
   <div class="pa-canvas-wrap"><canvas aria-label="Map of mathematical fields with the chosen proof's path through them"></canvas></div>
   <p class="pa-note"></p>
   <figcaption>{{ .Inner | markdownify }}</figcaption>
+  {{- with .Get "summary" }}
+  <figure class="pa-summary" data-src="{{ "proof-atlas/atlas-summary.json" | relURL }}">
+    <div class="pa-sum-panels">
+      <div class="pa-sum-panel" data-measure="eff"><div class="pa-sum-title">Fields covered</div><div class="pa-sum-rows"></div></div>
+      <div class="pa-sum-panel" data-measure="cross"><div class="pa-sum-title">Dependencies across fields</div><div class="pa-sum-rows"></div></div>
+    </div>
+    <figcaption>{{ . | markdownify }}</figcaption>
+  </figure>
+  {{- end }}
 </figure>
 {{- with resources.Get "js/proof-atlas.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>

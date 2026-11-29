@@ -1,0 +1,55 @@
+{
+ "about": "Built by scripts/summary_measures.py in the atlas pipeline (28 Nov 2026). eff = 2^H, H = entropy (bits) of the figure's steps over fields (shared groundwork excluded, as in the figure); cross = share of dependency edges among those steps whose two ends lie in different fields.",
+ "proofs": [
+  {
+   "key": "rh",
+   "short": "Riemann",
+   "eff": 9.594,
+   "cross": 0.2949,
+   "steps": 4694,
+   "fields": 12,
+   "edges": 13752,
+   "crossEdges": 4056
+  },
+  {
+   "key": "pfr",
+   "short": "PFR",
+   "eff": 2.546,
+   "cross": 0.2102,
+   "steps": 295,
+   "fields": 5,
+   "edges": 666,
+   "crossEdges": 140
+  },
+  {
+   "key": "carleson",
+   "short": "Carleson",
+   "eff": 3.284,
+   "cross": 0.1452,
+   "steps": 1187,
+   "fields": 5,
+   "edges": 2899,
+   "crossEdges": 421
+  },
+  {
+   "key": "flt",
+   "short": "Fermat",
+   "eff": 8.936,
+   "cross": 0.0814,
+   "steps": 3706,
+   "fields": 10,
+   "edges": 5874,
+   "crossEdges": 478
+  },
+  {
+   "key": "ns",
+   "short": "Navier–Stokes",
+   "eff": 7.16,
+   "cross": 0.1642,
+   "steps": 15289,
+   "fields": 11,
+   "edges": 46682,
+   "crossEdges": 7665
+  }
+ ]
+}
