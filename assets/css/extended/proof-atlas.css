@@ -1,0 +1,15 @@
+/* Proof atlas embed in "The Convex Hull of Knowledge" (28 Nov 2026); script: assets/js/proof-atlas.js */
+.pa-embed { margin: 1.8em 0; padding: 12px 12px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--entry); }
+.pa-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; }
+.pa-controls select { flex: 1 1 260px; min-width: 0; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--theme); color: var(--primary); font: inherit; }
+.pa-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.pa-toggle button, .pa-replay { padding: 5px 11px; border: 0; background: var(--theme); color: var(--secondary); font: inherit; cursor: pointer; }
+.pa-toggle button + button { border-left: 1px solid var(--border); }
+.pa-toggle button[aria-pressed="true"] { background: var(--tertiary); color: var(--primary); font-weight: 600; }
+.pa-replay { border: 1px solid var(--border); border-radius: 6px; }
+.pa-canvas-wrap { position: relative; margin-top: 2px; }
+.pa-embed canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.pa-status { min-height: 1.4em; margin: 6px 2px 0; font: 600 12px/1.4 system-ui, -apple-system, sans-serif; color: var(--secondary); }
+.pa-note { margin: 6px 2px 0; font: 13px/1.45 system-ui, -apple-system, sans-serif; color: var(--secondary); min-height: 1.45em; }
+.pa-embed figcaption { margin: 6px 2px 0; font: 13px/1.45 system-ui, -apple-system, sans-serif; color: var(--secondary); text-align: left; }
+@media (max-width: 500px) { .pa-embed canvas { aspect-ratio: 1 / 1; } .pa-embed { padding: 8px; } }
