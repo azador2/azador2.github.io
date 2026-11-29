@@ -1,7 +1,8 @@
 {{- /* Proof atlas embed (28 Nov 2026). Data: static/proof-atlas/atlas-embed.json; script: assets/js/proof-atlas.js;
        styles: assets/css/extended/proof-atlas.css. Built by the atlas pipeline, scripts/embed_data.py.
-       Optional summary="caption" adds two bar charts (static/proof-atlas/atlas-summary.json, scripts/summary_measures.py). */ -}}
-<figure class="pa-embed" data-src="{{ "proof-atlas/atlas-embed.json" | relURL }}">
+       Optional summary="caption" adds two bar charts (static/proof-atlas/atlas-summary.json, scripts/summary_measures.py).
+       Optional mode="dot" opens in the Moving dot view and proof="rh" picks the starting proof (default: lines, first proof). */ -}}
+<figure class="pa-embed" data-src="{{ "proof-atlas/atlas-embed.json" | relURL }}"{{ with .Get "mode" }} data-mode="{{ . }}"{{ end }}{{ with .Get "proof" }} data-proof="{{ . }}"{{ end }}>
   <div class="pa-controls">
     <select aria-label="Choose a proof"></select>
     <span class="pa-toggle" role="group" aria-label="View">

@@ -208,7 +208,9 @@
       btnLines.addEventListener('click', function () { setMode('lines'); });
       btnDot.addEventListener('click', function () { setMode('dot'); });
       btnReplay.addEventListener('click', play);
-      var mode = (location.hash.match(/atlas=(\w+)/) || [])[1], pk = (location.hash.match(/proof=(\w+)/) || [])[1];
+      // A #atlas=dot&proof=rh hash wins; otherwise the page's own default (shortcode mode=/proof=), else lines and the first proof.
+      var mode = (location.hash.match(/atlas=(\w+)/) || [])[1] || root.getAttribute('data-mode'),
+          pk = (location.hash.match(/proof=(\w+)/) || [])[1] || root.getAttribute('data-proof');
       if (pk) select.value = pk;
       setProof(select.value);
       if (mode === 'dot') setMode('dot');
