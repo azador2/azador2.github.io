@@ -3,6 +3,17 @@ title: "The Convex Hull of Knowledge"
 description: "What AI reveals about the fundamental difference between mathematics and biology, and why biological knowledge will continue to advance slowly"
 date: 2026-11-28T12:29:00-05:00
 author: Tony Zador
+url: "/convex-hull-rz1lsrfgjht3/"
+# Friends-only (29 Nov 2026): reachable by link only; kept out of every list, feed,
+# sitemap and search index, and marked noindex. Moved from /posts/2026-11-28-the-convex-hull-of-knowledge/.
+build:
+  list: never
+  render: always
+sitemap:
+  disable: true
+robotsNoIndex: true
+searchHidden: true
+comments: false
 summary: "What AI reveals about the fundamental difference between mathematics and biology, and why biological knowledge will continue to advance slowly"
 ---
 
