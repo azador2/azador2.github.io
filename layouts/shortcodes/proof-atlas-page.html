@@ -1,0 +1,30 @@
+{{- /* Proof atlas for the standalone /proof-atlas/ page (29 Nov 2026), forked from shortcodes/proof-atlas.html, which the
+       essay uses and which is unchanged. Script: assets/js/proof-atlas-page.js. Adds field names on hover/tap with glosses
+       (static/proof-atlas/atlas-glosses.json) and groups="JSON" to group the proof menu and summary bars, e.g.
+       [{"label":"Found with AI","keys":["rh","ns"]}, ...]. mode="dot" / proof="rh" / summary="caption" as in proof-atlas.html. */ -}}
+<figure class="pa-embed pa-page" data-src="{{ "proof-atlas/atlas-embed.json" | relURL }}" data-glosses="{{ "proof-atlas/atlas-glosses.json" | relURL }}"{{ with .Get "groups" }} data-groups="{{ . }}"{{ end }}{{ with .Get "mode" }} data-mode="{{ . }}"{{ end }}{{ with .Get "proof" }} data-proof="{{ . }}"{{ end }}>
+  <div class="pa-controls">
+    <select aria-label="Choose a proof"></select>
+    <span class="pa-toggle" role="group" aria-label="View">
+      <button type="button" data-mode="lines" aria-pressed="true">Lines</button>
+      <button type="button" data-mode="dot" aria-pressed="false">Moving dot</button>
+    </span>
+    <button type="button" class="pa-replay" hidden>Restart</button>
+  </div>
+  <div class="pa-status" aria-live="off"></div>
+  <div class="pa-canvas-wrap"><canvas aria-label="Map of mathematical fields with the chosen proof's path through them"></canvas><div class="pa-tip" role="status" hidden></div></div>
+  <p class="pa-note"></p>
+  <figcaption>{{ .Inner | markdownify }}</figcaption>
+  {{- with .Get "summary" }}
+  <figure class="pa-summary" data-src="{{ "proof-atlas/atlas-summary.json" | relURL }}">
+    <div class="pa-sum-panels">
+      <div class="pa-sum-panel" data-measure="eff"><div class="pa-sum-title">Fields covered</div><div class="pa-sum-rows"></div></div>
+      <div class="pa-sum-panel" data-measure="cross"><div class="pa-sum-title">Dependencies across fields</div><div class="pa-sum-rows"></div></div>
+    </div>
+    <figcaption>{{ . | markdownify }}</figcaption>
+  </figure>
+  {{- end }}
+</figure>
+{{- with resources.Get "js/proof-atlas-page.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
