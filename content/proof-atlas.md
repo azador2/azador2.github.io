@@ -10,6 +10,12 @@ ShowToc: false
 ShowBreadCrumbs: false
 comments: false
 searchHidden: true
+# Unlisted: reachable by link; kept out of every list, the RSS feed and the sitemap.
+build:
+  list: never
+  render: always
+sitemap:
+  disable: true
 ---
 
 {{< proof-atlas mode="dot" proof="rh" summary="*Fields covered* is the effective number of fields a proof’s steps are spread over: 1 if every step lies in one field, N if the steps are spread evenly over N fields, and fewer than N if they are spread unevenly. *Dependencies across fields* is the share of links between steps (one step using another) that join two different fields. For Fermat’s Last Theorem and Navier–Stokes, steps were assigned to fields more roughly than for the other three, from the names of the Lean files they sit in." >}}Where a proof goes. Each circle is a field of mathematics, placed near the fields it shares the most citations with (among about 30,000 papers). Pick a proof to see its formal version, written in the proof language Lean, drawn as lines between the fields its steps belong to. Or switch to the moving dot, which walks through the proof one step at a time.{{< /proof-atlas >}}
