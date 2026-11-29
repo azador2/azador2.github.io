@@ -92,7 +92,7 @@ comments: false
 <h3 class="pub-year">2015</h3>
 <ul class="pubs">
 <li class="pub" id="Kebschull2015">Kebschull J, Zador AM (2015). Sources of PCR-induced distortions in high-throughput sequencing data sets. <strong><em>Nucleic Acids Research</em></strong> 43(21):e143. <a class="pub-link pub-pdf" href="/pubs/Kebschull2015.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1093/nar/gkv717" target="_blank" rel="noopener">DOI</a></li>
-<li class="pub" id="Lee2015">Lee AM, Tai LH, Zador AM, Wilbrecht L (2015). Between the primate and ‘reptilian’ brain: Rodent models demonstrate the role of corticostriatal circuits in decision making. In <strong><em>Neuroscience</em></strong>. <a class="pub-link pub-pdf" href="/pubs/Lee2015.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1016/j.neuroscience.2014.12.042" target="_blank" rel="noopener">DOI</a></li>
+<li class="pub" id="Lee2015">Lee AM, Tai LH, Zador AM, Wilbrecht L (2015). Between the primate and ‘reptilian’ brain: Rodent models demonstrate the role of corticostriatal circuits in decision making. <strong><em>Neuroscience</em></strong> 296:66–74. <a class="pub-link pub-pdf" href="/pubs/Lee2015.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1016/j.neuroscience.2014.12.042" target="_blank" rel="noopener">DOI</a></li>
 <li class="pub" id="Xiong2015">Xiong Q, Znamenskiy P, Zador AM (2015). Selective corticostriatal plasticity during acquisition of an auditory discrimination task. <strong><em>Nature</em></strong> 521(7552):348–351. <a class="pub-link pub-pdf" href="/pubs/Xiong2015.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1038/nature14225" target="_blank" rel="noopener">DOI</a></li>
 </ul>
 <h3 class="pub-year">2014</h3>
@@ -169,7 +169,7 @@ comments: false
 </ul>
 <h3 class="pub-year">2001</h3>
 <ul class="pubs">
-<li class="pub" id="Natschlager2001">Natschlager T, Maass W, Zador AM (2001). Efficient computation in networks coupled by dynamic synapses. <strong><em>Network</em></strong> 12(1):75–87. <a class="pub-link pub-pdf" href="/pubs/Natschlager2001.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1080/net.12.1.75.87" target="_blank" rel="noopener">DOI</a></li>
+<li class="pub" id="Natschlager2001">Natschlager T, Maass W, Zador AM (2001). Efficient temporal processing with biologically realistic dynamic synapses. <strong><em>Network</em></strong> 12(1):75–87. <a class="pub-link pub-pdf" href="/pubs/Natschlager2001.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1080/net.12.1.75.87" target="_blank" rel="noopener">DOI</a></li>
 <li class="pub" id="Zador2001">Zador AM (2001). Synaptic connectivity and computation. <strong><em>Nature Neuroscience</em></strong> 4(12):1157–1158. <a class="pub-link pub-pdf" href="/pubs/Zador2001.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1038/nn1201-1157" target="_blank" rel="noopener">DOI</a></li>
 </ul>
 <h3 class="pub-year">2000</h3>
@@ -189,7 +189,7 @@ comments: false
 <ul class="pubs">
 <li class="pub" id="Buracas1998">Buracas GT, Zador AM, DeWeese M, Albright TD (1998). Efficient discrimination of temporal patterns by motion-sensitive neurons in primate visual cortex. <strong><em>Neuron</em></strong> 20:959–969. <a class="pub-link pub-pdf" href="/pubs/Buracas1998.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1016/S0896-6273(00)80477-8" target="_blank" rel="noopener">DOI</a></li>
 <li class="pub" id="DeWeese1998">DeWeese M, Zador AM (1998). Asymmetric dynamics in optimal variance adaptation. <strong><em>Neural Computation</em></strong> 10:1179–1202. <a class="pub-link pub-pdf" href="/pubs/DeWeese1998.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1162/089976698300017403" target="_blank" rel="noopener">DOI</a></li>
-<li class="pub" id="Stevens1998">Stevens CF, Zador AM (1998). Input synchrony and the irregular firing of cortical neurons. <strong><em>Nature Neuroscience</em></strong> 3:210–217. <a class="pub-link pub-pdf" href="/pubs/Stevens1998.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1038/659" target="_blank" rel="noopener">DOI</a></li>
+<li class="pub" id="Stevens1998">Stevens CF, Zador AM (1998). Input synchrony and the irregular firing of cortical neurons. <strong><em>Nature Neuroscience</em></strong> 1(3):210–217. <a class="pub-link pub-pdf" href="/pubs/Stevens1998.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1038/659" target="_blank" rel="noopener">DOI</a></li>
 <li class="pub" id="Zador1998a">Zador AM (1998). The Impact of synaptic unreliability on the information transmitted by spiking neurons. <strong><em>Journal of Neurophysiology</em></strong> 79(3):1219–1229. <a class="pub-link pub-pdf" href="/pubs/Zador1998a.pdf">PDF</a> <a class="pub-link" href="https://doi.org/10.1152/jn.1998.79.3.1219" target="_blank" rel="noopener">DOI</a></li>
 </ul>
 <h3 class="pub-year">1997</h3>
