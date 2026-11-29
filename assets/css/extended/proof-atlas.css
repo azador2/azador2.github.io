@@ -11,7 +11,7 @@
 .pa-embed canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
 .pa-status { min-height: 1.4em; margin: 6px 2px 0; font: 600 12px/1.4 system-ui, -apple-system, sans-serif; color: var(--secondary); }
 .pa-note { margin: 6px 2px 0; font: 13px/1.45 system-ui, -apple-system, sans-serif; color: var(--secondary); min-height: 1.45em; }
-.pa-embed figcaption { margin: 6px 2px 0; font: 13px/1.45 system-ui, -apple-system, sans-serif; color: var(--secondary); text-align: left; }
+.pa-embed figcaption, .md-content .pa-embed > figcaption { margin: 6px 2px 0; font: 13px/1.45 system-ui, -apple-system, sans-serif; font-weight: normal; color: var(--secondary); text-align: left; }
 /* Summary bars (two small panels under the map) */
 .pa-summary { margin: 12px 0 0; padding: 10px 2px 0; border-top: 1px solid var(--border); }
 .pa-sum-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; font-family: system-ui, -apple-system, sans-serif; }
