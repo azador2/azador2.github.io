@@ -111,5 +111,6 @@ git push
 - `layouts/_partials/toc.html`: the automatic table-of-contents rule; it hands off to `toc_papermod.html`, an unchanged copy of PaperMod's own table of contents.
 - `layouts/_partials/side_toc.html`, `assets/css/extended/side-toc.css`, `assets/js/side-toc.js` (loaded by `layouts/_partials/extend_footer.html`): the side outline.
 - `assets/css/extended/typography.css`: fonts and column width.
+- Posts with prerendered KaTeX math can set `katex: true` in front matter to load the pinned KaTeX CSS and fonts; the link is in `layouts/_partials/extend_head.html`. The Kerstjens–Zador brain essay's figure and reference styles are scoped under `.kerstjens-brain` in `assets/css/extended/kerstjens-brain.css`.
 - `themes/PaperMod/`: the theme, a git submodule. After a fresh clone, run `git submodule update --init`.
 - `.github/workflows/hugo.yml`: the build and deploy workflow.

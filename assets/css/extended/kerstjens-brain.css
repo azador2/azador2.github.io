@@ -1,0 +1,403 @@
+/* Figures and article details for the Kerstjens–Zador essay. */
+.kerstjens-brain {
+  --ink: var(--content);
+  --ink-soft: var(--secondary);
+  --ink-faint: var(--secondary);
+  --page: var(--theme);
+  --rule: var(--border);
+  --box: var(--code-bg);
+  --link: #1c4f8b;
+  --accent: #8b2d2d;
+  --axon: #d81028;
+  --band-over: #fbe7ea;
+  --band-under: #e7f6ec;
+  --ink-over: #c22539;
+  --ink-under: #17864a;
+  --bit1: #d81028;
+  --bit2: #17864a;
+  --bit3: #1592b4;
+  --cost-over: #ffd3d9;
+  --cost-under: #bdf0cc;
+  --cost-ink: #1a1c20;
+  --panel-height: 17rem;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Palatino", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] .kerstjens-brain {
+  --link: #82b4ec;
+  --accent: #e0918d;
+  --axon: #ff5d70;
+  --band-over: rgba(255, 110, 130, 0.14);
+  --band-under: rgba(80, 220, 140, 0.13);
+  --ink-over: #ff8592;
+  --ink-under: #55d38d;
+  --bit1: #ff5d70;
+  --bit2: #55d38d;
+  --bit3: #5cc9ea;
+}
+
+.kerstjens-brain .katex { font-size: 1.06em; color: inherit; }
+.kerstjens-brain .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+.kerstjens-brain .katex-mathml { user-select: none; }
+.kerstjens-brain .abstract {
+  margin: 0 0 2.75rem;
+  padding: 1.25rem 0 1.4rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kerstjens-brain .abstract p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-indent: 0;
+}
+
+.kerstjens-brain strong.runin { font-weight: 650; }
+
+.kerstjens-brain code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--box);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+.kerstjens-brain a { color: var(--link); text-decoration-thickness: 0.06em; text-underline-offset: 0.15em; }
+
+.kerstjens-brain a:hover { text-decoration-thickness: 0.12em; }
+
+.kerstjens-brain .katex { font-size: 1.06em; color: inherit; }
+
+.kerstjens-brain .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+
+.kerstjens-brain .katex-mathml { user-select: none; }
+
+.kerstjens-brain sup.cite, .kerstjens-brain sup.fn {
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: super;
+  font-family: var(--sans);
+}
+
+.kerstjens-brain sup.cite a, .kerstjens-brain sup.fn a {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0 0.03em;
+}
+
+.kerstjens-brain sup.cite a:hover, .kerstjens-brain sup.fn a:hover { text-decoration: underline; }
+
+.kerstjens-brain figure {
+  margin: 1.9rem 0;
+}
+
+.kerstjens-brain figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.855rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.kerstjens-brain .fig-label {
+  font-family: var(--sans);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.kerstjens-brain .fig-panel .panel-art {
+  display: block;
+  height: var(--panel-height);
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.kerstjens-brain .panel-art .cells { fill: var(--ink); }
+
+.kerstjens-brain .panel-art .tags { fill: var(--page); }
+
+.kerstjens-brain .panel-art .route {
+  fill: none;
+  stroke: var(--axon);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kerstjens-brain .panel-art .waypoint {
+  fill: var(--page);
+  stroke: var(--axon);
+  stroke-width: 1.1;
+}
+
+.kerstjens-brain .panel-art .mark { fill: var(--axon); }
+
+.kerstjens-brain .panel-art .spine {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.kerstjens-brain .costs {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kerstjens-brain .cost {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--cost-ink);
+}
+
+.kerstjens-brain .cost .katex { font-size: 0.95em; }
+
+.kerstjens-brain .cost.over { background: var(--cost-over); }
+
+.kerstjens-brain .cost.under { background: var(--cost-under); }
+
+.kerstjens-brain .verdict {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.kerstjens-brain .box {
+  margin: 1.9rem 0;
+  padding: 1.1rem 1.2rem 1.2rem;
+  background: var(--box);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.kerstjens-brain .box p { margin: 0 0 0.55rem; text-indent: 0; }
+
+.kerstjens-brain .box p + p { text-indent: 0; }
+
+.kerstjens-brain .box .fig-art {
+  width: 92%;
+  margin: 0.9rem auto 0.2rem;
+}
+
+.kerstjens-brain .notes, .kerstjens-brain .references {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+
+  clear: right;
+}
+
+.kerstjens-brain .notes ol, .kerstjens-brain .references ol {
+  padding-left: 1.6rem;
+  margin: 0;
+}
+
+.kerstjens-brain .notes li, .kerstjens-brain .references li {
+  font-size: 0.855rem;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+  color: var(--ink-soft);
+  scroll-margin-top: 1.5rem;
+}
+
+.kerstjens-brain .references li::marker { color: var(--ink-faint); }
+
+.kerstjens-brain .references summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.kerstjens-brain .references summary::-webkit-details-marker { display: none; }
+
+.kerstjens-brain .references summary h2 { margin: 0; }
+
+.kerstjens-brain .references summary::after {
+  content: "";
+  border: 0.32rem solid transparent;
+  border-left-color: var(--ink-faint);
+  transform: translateY(-0.06rem);
+  transition: transform 120ms ease;
+}
+
+.kerstjens-brain .references details[open] summary::after, .kerstjens-brain .references summary:hover::after {
+  border-left-color: var(--ink-soft);
+}
+
+.kerstjens-brain .references details[open] summary::after {
+  transform: rotate(90deg) translateX(-0.06rem);
+}
+
+.kerstjens-brain .references details > ol { margin-top: 1rem; }
+
+.kerstjens-brain .symbol-notes { list-style: none; padding-left: 0; }
+
+.kerstjens-brain .symbol-notes li { padding-left: 1.4rem; text-indent: -1.4rem; }
+
+.kerstjens-brain .fn-sym {
+  display: inline-block;
+  width: 1.4rem;
+  text-indent: 0;
+  color: var(--ink-faint);
+}
+
+.kerstjens-brain .notes li:target, .kerstjens-brain .references li:target { color: var(--ink); }
+
+.kerstjens-brain .fn-back { text-decoration: none; font-size: 0.9em; }
+
+.kerstjens-brain .fig-art { min-height: 2rem; }
+
+.kerstjens-brain .chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kerstjens-brain .axis line, .kerstjens-brain .axis path, .kerstjens-brain .frame {
+  stroke: var(--ink-faint);
+  stroke-width: 1;
+  fill: none;
+}
+
+.kerstjens-brain .axis text {
+  fill: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 9px;
+}
+
+.kerstjens-brain .axis-label {
+  fill: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 10px;
+}
+
+.kerstjens-brain .axis-label.stack { font-weight: 700; fill: var(--ink); }
+
+.kerstjens-brain .band-infeasible { fill: var(--band-over); }
+
+.kerstjens-brain .band-feasible { fill: var(--band-under); }
+
+.kerstjens-brain .band-note {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 9.5px;
+}
+
+.kerstjens-brain .band-note.infeasible { fill: var(--ink-over); }
+
+.kerstjens-brain .band-note.feasible { fill: var(--ink-under); }
+
+.kerstjens-brain .fit-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 3;
+}
+
+.kerstjens-brain .species circle { fill: var(--ink); }
+
+.kerstjens-brain .species text {
+  fill: var(--ink);
+  font-family: var(--serif);
+  font-size: 9.5px;
+}
+
+.kerstjens-brain .curve { fill: none; stroke-width: 1.8; }
+
+.kerstjens-brain .curve.over { stroke: var(--ink-over); }
+
+.kerstjens-brain .curve.under { stroke: var(--ink-under); }
+
+.kerstjens-brain .curve-label {
+  font-family: var(--serif);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.kerstjens-brain .curve-label.over { fill: var(--ink-over); }
+
+.kerstjens-brain .curve-label.under { fill: var(--ink-under); }
+
+.kerstjens-brain .limit {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+
+.kerstjens-brain .limit-label {
+  fill: var(--ink);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 9px;
+}
+
+.kerstjens-brain .tissue {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.kerstjens-brain .tree-edge {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.kerstjens-brain .tree .cells circle { fill: var(--ink); }
+
+.kerstjens-brain .addr {
+  font-family: var(--mono);
+  font-size: 8px;
+  fill: var(--ink);
+}
+
+.kerstjens-brain .addr.node-addr {
+  font-size: 7px;
+  fill: var(--ink-soft);
+}
+
+.kerstjens-brain .addr .on.bit1 { fill: var(--bit1); }
+
+.kerstjens-brain .addr .on.bit2 { fill: var(--bit2); }
+
+.kerstjens-brain .addr .on.bit3 { fill: var(--bit3); }
+
+.kerstjens-brain .anat {
+  font-family: var(--serif);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.kerstjens-brain .anat.bit1 { fill: var(--bit1); }
+
+.kerstjens-brain .anat.bit2 { fill: var(--bit2); }
+
+.kerstjens-brain .anat.bit3 { fill: var(--bit3); }
+
+.kerstjens-brain .flip path { fill: none; }
+
+.kerstjens-brain .flip.bit1 path { stroke: var(--bit1); }
+
+.kerstjens-brain .flip.bit2 path { stroke: var(--bit2); }
+
+.kerstjens-brain .flip.bit3 path { stroke: var(--bit3); }
