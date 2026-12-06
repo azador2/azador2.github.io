@@ -82,8 +82,23 @@ def fmt_person(name):
     return out, is_tony
 
 
+def shorten(parts):
+    """Same rule as the CV template (Tony, 6 Dec 2026: for more than 7 authors, stop at
+    his name). zador.bib keeps every author; only the printed list is shortened.
+    Zador 8th or later: first three, ..., Zador (+ et al.). Otherwise: through Zador, et al."""
+    if len(parts) <= 7:
+        return parts
+    z = next((i for i, p in enumerate(parts) if p.strip() == 'Zador, A. M.'), None)
+    if z is None:
+        return parts
+    tail = ['others'] if z < len(parts) - 1 else []
+    if z >= 7:
+        return parts[:3] + ['…', parts[z]] + tail
+    return parts[:z + 1] + tail
+
+
 def fmt_authors(field):
-    parts = [p for p in re.split(r'\s+and\s+', field)]
+    parts = shorten([p for p in re.split(r'\s+and\s+', field)])
     out = []
     for i, p in enumerate(parts):
         txt, tony = fmt_person(p)
